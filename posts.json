@@ -107,5 +107,16 @@
     "publicationId": "e8154b47-ef9c-4007-89b5-37c231be601c",
     "publicationHash": "c731f69c37a17b063757545b9fd760f794e62f2ad989f02c465ef0e7a1021437",
     "cover": "images/kenyataan-pahit-agama-1fd96b1f8fdfa2af.webp"
+  },
+  {
+    "title": "Parable of Broken Window Theory",
+    "date": "2026-12-13",
+    "category": "Personal",
+    "excerpt": "Dalam bidang ekonomi teori ini diceritakan oleh ekonomi Prancis Frédéric Bastiat untuk menjelaskan bahwa pengeluaran (money spent) untuk memperbaiki kerusakan bukanlah sesuatu yang bermanfaat bagi masyarakat.",
+    "slug": "parable-of-broken-window-theory",
+    "file": "posts/parable-of-broken-window-theory.md",
+    "publicationId": "231cbc54-c654-47c3-82e3-c79ce0de0ae2",
+    "publicationHash": "6cb5c8da8d6856f2cc3a3ac5275d113347ac6829c584de3c296fe2fc7d88c96f",
+    "cover": "images/parable-of-broken-window-theory-2309965b442ab16c.webp"
   }
 ]
