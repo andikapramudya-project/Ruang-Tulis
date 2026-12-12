@@ -100,11 +100,12 @@
   {
     "title": "Kenyataan Pahit Agama",
     "date": "2026-11-23",
-    "category": "Monthly Essay",
+    "category": "Personal",
     "excerpt": "Agama adalah sistem kepercayaan satu orang, yang kemudian, dipopulerkan.",
     "slug": "kenyataan-pahit-agama",
     "file": "posts/kenyataan-pahit-agama.md",
-    "publicationId": "2f3c27bb-6129-4503-881f-521631cb54a9",
-    "publicationHash": "7e5508e8a072589391d0196b7d941a0125d09c39d7a92e68a31990835cb7eb33"
+    "publicationId": "6ad215aa-bc8b-4f82-b037-0144d7d17359",
+    "publicationHash": "273d9607ace93db3be941346f4bcc3f3cd1c64f5783b655c1c656093bcae85d0",
+    "cover": "images/kenyataan-pahit-agama-1fd96b1f8fdfa2af.webp"
   }
 ]
