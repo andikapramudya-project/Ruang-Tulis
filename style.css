@@ -192,6 +192,12 @@ p { margin: 0 0 var(--space-4); }
 .article-body p { margin: 0 0 1em; }
 .article-body ul, .article-body ol { padding-left: 26px; }
 .article-body li { margin: 6px 0; }
+/* daftar bertingkat seperti Notion: 1, 2, 3 → a, b, c → bullet */
+.article-body ol ol { list-style-type: lower-alpha; }
+.article-body ol ol ol { list-style-type: disc; }
+.article-body ol ol ol ol { list-style-type: circle; }
+.article-body ol ol ol ol ol { list-style-type: square; }
+.article-body li > ol, .article-body li > ul { margin: 4px 0; }
 .article-body img { width: 100%; max-height: 80vh; object-fit: contain; background: var(--surface); margin: 28px 0; border-radius: var(--radius-panel); }
 .article-body a:not(.back-link):not(.button):not(.pager-link) { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .article-body blockquote { margin: 24px 0; padding: 2px 0 2px 18px; border-left: 3px solid var(--text); }
