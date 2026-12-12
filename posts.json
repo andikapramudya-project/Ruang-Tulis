@@ -107,5 +107,16 @@
     "publicationId": "66d54a86-97a6-45e6-9956-50c75d91d8e6",
     "publicationHash": "19e0a7846976e71cd32ef0b729ff5cac6c4bd5a6eb88be9b6fe1d959443290c2",
     "cover": "images/parable-of-broken-window-theory-2309965b442ab16c.webp"
+  },
+  {
+    "title": "Asal-usul Tunjangan Hari Raya (THR)",
+    "date": "2026-12-13",
+    "category": "Weekly Note",
+    "excerpt": "THR sempat dihilangkan pada era presiden Suharto karena dianggap sebagai hambatan menarik investasi modal asing. Buruh yang turun ke jalan dan melakukan mogok kerja pada saat itu adalah alasan kenapa Anda bisa menikmati THR sekarang ini.",
+    "slug": "asal-usul-tunjangan-hari-raya-thr",
+    "file": "posts/asal-usul-tunjangan-hari-raya-thr.md",
+    "publicationId": "e6e7680b-102a-413d-a9ac-2277e53f94b5",
+    "publicationHash": "598c08e2607af80c6fe9c9a91b8f2a85d7ce8c9658e2caff67bc17f457362a76",
+    "cover": "images/asal-usul-tunjangan-hari-raya-thr-7dde2b2ac47fef35.webp"
   }
 ]
