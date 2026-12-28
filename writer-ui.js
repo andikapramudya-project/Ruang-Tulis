@@ -15,7 +15,8 @@
       if (open) menu.querySelector('button, a')?.focus();
     });
     document.addEventListener('click', event => {
-      if (menu.hidden || event.target.closest('#writerMenu, #menuButton')) return;
+      const path = event.composedPath();
+      if (menu.hidden || path.includes(menu) || path.includes(button)) return;
       close();
     });
     document.addEventListener('keydown', event => {

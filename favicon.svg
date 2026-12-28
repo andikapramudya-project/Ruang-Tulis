@@ -1,9 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-<style>
-.t{fill:#111}
-.n{fill:#fff;fill-rule:evenodd}
-@media (prefers-color-scheme:dark){.t{fill:#fff}.n{fill:#111}}
-</style>
-<rect class="t" width="64" height="64" rx="14"/>
-<path class="n" d="M32 10C36 20 46 28 46 38L32 54L18 38C18 28 28 20 32 10Z M32 27.8A3.2 3.2 0 1 0 32 34.2A3.2 3.2 0 1 0 32 27.8Z M30.7 34.2H33.3V45H30.7Z"/>
+<rect width="64" height="64" rx="14" fill="#262c9c"/>
+<path fill="#fff" d="M32 7c5 11 17 19 17 31L32 57 15 38C15 26 27 18 32 7Z"/>
+<path stroke="#262c9c" stroke-width="3.4" d="M32 32v25"/>
+<circle cx="32" cy="32" r="5" fill="#262c9c"/>
 </svg>

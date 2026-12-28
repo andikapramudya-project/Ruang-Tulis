@@ -10,7 +10,7 @@
     image:'<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m21 15-5-5-7 8-3-3-3 3"/>',
     plus:'<path d="M12 5v14M5 12h14"/>',
     check:'<path d="m5 12 4 4L19 6"/>',
-    nib:'<path transform="scale(.375)" d="M32 10C36 20 46 28 46 38L32 54L18 38C18 28 28 20 32 10Z M32 27.8A3.2 3.2 0 1 0 32 34.2A3.2 3.2 0 1 0 32 27.8Z M30.7 34.2H33.3V45H30.7Z" fill="currentColor" fill-rule="evenodd" stroke="none"/>',
+    nib:'<g transform="scale(.375)" stroke="none"><path fill="currentColor" d="M32 7c5 11 17 19 17 31L32 57 15 38C15 26 27 18 32 7Z"/><path d="M32 32v25" style="stroke:var(--bg);stroke-width:3.4"/><circle cx="32" cy="32" r="5" style="fill:var(--bg)"/></g>',
     book:'<path d="M12 6c-3-2-6-2-9-1v15c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Zm0 0v15"/>'
   };
   window.RuangUI = {
@@ -24,10 +24,16 @@
       document.body.classList.toggle('dark', theme==='dark');
       const button=document.getElementById('themeToggle');
       if(button) { button.innerHTML=this.icon(theme==='dark'?'sun':'moon'); button.setAttribute('aria-label',theme==='dark'?'Gunakan tema terang':'Gunakan tema gelap'); }
+      // Bilah alamat Android ikut warna tema yang dipilih, bukan hanya tema perangkat.
+      document.querySelectorAll('meta[name="theme-color"]').forEach(meta=>{meta.content=theme==='dark'?'#191919':'#ffffff';});
       this.storage.set('theme',theme);
     }
   };
   document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=RuangUI.icon(el.dataset.icon));
   RuangUI.setTheme(RuangUI.storage.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
-  document.getElementById('themeToggle')?.addEventListener('click',()=>RuangUI.setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
+  document.getElementById('themeToggle')?.addEventListener('click',()=>{
+    const change=()=>RuangUI.setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+    if(!document.startViewTransition||matchMedia('(prefers-reduced-motion: reduce)').matches){change();return;}
+    document.startViewTransition(change).ready.catch(()=>{});
+  });
 })();
