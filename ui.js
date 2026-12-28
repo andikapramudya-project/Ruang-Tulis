@@ -10,7 +10,7 @@
     image:'<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m21 15-5-5-7 8-3-3-3 3"/>',
     plus:'<path d="M12 5v14M5 12h14"/>',
     check:'<path d="m5 12 4 4L19 6"/>',
-    nib:'<g transform="scale(.375)" stroke="none"><path fill="currentColor" d="M32 7c5 11 17 19 17 31L32 57 15 38C15 26 27 18 32 7Z"/><path d="M32 32v25" style="stroke:var(--brand);stroke-width:3.4"/><circle cx="32" cy="32" r="5" style="fill:var(--brand)"/></g>',
+    nib:'<g transform="scale(.375)" stroke="none"><path fill="currentColor" d="M32 7c5 11 17 19 17 31L32 57 15 38C15 26 27 18 32 7Z"/><path d="M32 32v25" style="stroke:var(--bg);stroke-width:3.4"/><circle cx="32" cy="32" r="5" style="fill:var(--bg)"/></g>',
     book:'<path d="M12 6c-3-2-6-2-9-1v15c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Zm0 0v15"/>'
   };
   window.RuangUI = {
@@ -24,6 +24,8 @@
       document.body.classList.toggle('dark', theme==='dark');
       const button=document.getElementById('themeToggle');
       if(button) { button.innerHTML=this.icon(theme==='dark'?'sun':'moon'); button.setAttribute('aria-label',theme==='dark'?'Gunakan tema terang':'Gunakan tema gelap'); }
+      // Bilah alamat Android ikut warna tema yang dipilih, bukan hanya tema perangkat.
+      document.querySelectorAll('meta[name="theme-color"]').forEach(meta=>{meta.content=theme==='dark'?'#191919':'#ffffff';});
       this.storage.set('theme',theme);
     }
   };

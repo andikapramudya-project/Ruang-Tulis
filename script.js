@@ -3,6 +3,7 @@ const pages=[...document.querySelectorAll('.page')];
 const menu=document.getElementById('navMenu');
 const menuButton=document.getElementById('menuToggle');
 const main=document.getElementById('main');
+const siteHeader=document.querySelector('.site-header');
 let posts=[],activeFilter='all',lastList='home',currentPost=null,visit=0,viaLink=false;
 const listScroll=new Map();
 const legacyFiles=['the-best-religion.md','investasi.md','kebiasaan-buruk.md','childfree.md','motion-action.md','memberi-pada-tempatnya.md','khutbah-jumat.md','toleransi.md','israel-palestina.md','sbmptn.md','pro-kontra-ciptaker'];
@@ -30,7 +31,7 @@ function transition(update,post=null,animate=true){
  markShared(post);document.documentElement.classList.add('page-moving');
  const current=running=document.startViewTransition(()=>{update();markShared(post);});
  current.ready.catch(()=>{});
- current.finished.catch(()=>{}).finally(()=>{if(running===current){clearMarks();document.documentElement.classList.remove('page-moving');}});
+ current.finished.catch(()=>{}).finally(()=>{if(running===current){running=null;clearMarks();document.documentElement.classList.remove('page-moving');}});
 }
 function showPage(id,focus=true,top=0){
  if(id!=='article')setWriterLink();
@@ -40,7 +41,7 @@ function showPage(id,focus=true,top=0){
  document.querySelectorAll('.section-nav a').forEach(a=>{const selected=a.dataset.page===page.id;a.classList.toggle('active',selected);if(selected)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
  closeMenu();
  setProgress(page.id==='article');
- window.scrollTo({top,behavior:'instant'});
+ window.scrollTo({top,behavior:'instant'});lastY=top;siteHeader.classList.remove('tucked');
  if(focus)(page.querySelector('h1')||main).focus({preventScroll:true});
  if(page.id!=='article')lastList=page.id;
  if(page.id!=='article')document.title=page.id==='home'?'Ruang Tulis':`${page.querySelector('h1')?.textContent||'Tulisan'} — Ruang Tulis`;
@@ -55,10 +56,26 @@ function renderArchive(){
  const groups=new Map();visible.forEach(p=>{const month=new Date(`${p.date}T00:00:00`).toLocaleDateString('id-ID',{month:'long',year:'numeric'});if(!groups.has(month))groups.set(month,[]);groups.get(month).push(p);});
  document.getElementById('archiveList').innerHTML=visible.length?[...groups].map(([month,list])=>`<div class="archive-group"><h2>${esc(month)}</h2><ul>${list.map(p=>`<li><time datetime="${esc(p.date)}">${esc(date(p.date,true))}</time><a href="${href(p)}">${esc(p.title)}</a><small>${tag(p)}</small></li>`).join('')}</ul></div>`).join(''):empty('Coba kategori lain untuk menemukan tulisan.',false);
 }
+// Selama transisi browser tidak meneruskan ketukan ke header. Teruskan sendiri supaya tombolnya selalu merespons.
+document.addEventListener('click',e=>{
+ if(!running||e.target!==document.documentElement)return;
+ const hit=[...siteHeader.querySelectorAll('a,button')].find(el=>{const r=el.getBoundingClientRect();return r.width&&e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;});
+ if(hit){e.stopImmediatePropagation();running.skipTransition();hit.click();}
+},true);
 const progress=document.getElementById('readProgress');
 function updateProgress(){if(!progress)return;const max=document.documentElement.scrollHeight-innerHeight;progress.style.transform=`scaleX(${max>0?Math.min(1,scrollY/max):0})`;}
 function setProgress(on){if(!progress)return;progress.classList.toggle('on',on);if(on)updateProgress();}
-addEventListener('scroll',()=>{if(progress?.classList.contains('on'))requestAnimationFrame(updateProgress);},{passive:true});
+// Di ponsel header menyingkir saat membaca ke bawah dan kembali begitu digulir ke atas (lihat style.css).
+let lastY=0,scrollQueued=false;
+function onScroll(){
+ scrollQueued=false;if(progress?.classList.contains('on'))updateProgress();
+ const y=Math.max(0,scrollY),reading=document.querySelector('.page.active')?.id==='article';
+ if(!reading||y<120||menu.classList.contains('open'))siteHeader.classList.remove('tucked');
+ else if(Math.abs(y-lastY)<8)return;
+ else siteHeader.classList.toggle('tucked',y>lastY);
+ lastY=y;
+}
+addEventListener('scroll',()=>{if(!scrollQueued){scrollQueued=true;requestAnimationFrame(onScroll);}},{passive:true});
 const readingTime=md=>Math.max(1,Math.round(md.split(/\s+/).filter(Boolean).length/200));
 function pager(post){const i=posts.indexOf(post);if(i<0)return '';const newer=posts[i-1],older=posts[i+1];const link=(p,cls,label)=>p?`<a class="pager-link ${cls}" href="${href(p)}"><small>${label}</small><span>${esc(p.title)}</span></a>`:'';const html=link(older,'pager-prev','← Tulisan sebelumnya')+link(newer,'pager-next','Tulisan berikutnya →');return html?`<nav class="pager" aria-label="Tulisan lainnya">${html}</nav>`:'';}
 function backLink(){
@@ -76,6 +93,7 @@ function enhanceArticle(el,post){
   img.addEventListener('error',()=>{const notice=document.createElement('p');notice.className='broken-image';notice.textContent=`Gambar belum tersedia${img.alt?`: ${img.alt}`:'.'}`;img.replaceWith(notice);},{once:true});
  });
  el.querySelectorAll('a:not(.back-link)').forEach(a=>{const value=a.getAttribute('href');if(value&&!/^(?:[a-z][a-z\d+.-]*:|\/|#)/i.test(value))a.href=new URL(value,base).href;});
+ el.querySelectorAll('a').forEach(a=>{if(/^[⁰¹²³⁴-⁹]+$/.test(a.textContent.trim()))a.classList.add('note-ref');});
  const quotes=el.querySelectorAll('blockquote');const closing=quotes[quotes.length-1];if(closing){closing.classList.add('closing-quote');if(closing.nextElementSibling?.tagName==='HR')closing.nextElementSibling.classList.add('after-closing-quote');}
 }
 // Isi artikel disimpan selama kunjungan dan mulai diambil saat tautannya disentuh,
@@ -129,7 +147,8 @@ async function loadPosts(){
 }
 menuButton.addEventListener('click',()=>{const open=menuButton.getAttribute('aria-expanded')!=='true';menu.classList.toggle('open',open);menuButton.setAttribute('aria-expanded',String(open));menuButton.setAttribute('aria-label',open?'Tutup menu':'Buka menu');menuButton.innerHTML=RuangUI.icon(open?'close':'menu');});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open')){closeMenu();menuButton.focus();}});
-document.addEventListener('click',e=>{if(e.target.closest('.skip-link')){e.preventDefault();main.focus();return;}if(!e.target.closest('.site-header'))closeMenu();const retry=e.target.closest('[data-retry]');if(retry){if(retry.dataset.retry==='posts')loadPosts();else handleHash();}});
+document.addEventListener('click',e=>{if(e.target.closest('.skip-link')){e.preventDefault();main.focus();return;}// Ikon di dalam tombol diganti saat diketuk, jadi pakai jalur ketukan, bukan posisi elemennya sekarang.
+ if(!e.composedPath().includes(siteHeader))closeMenu();const retry=e.target.closest('[data-retry]');if(retry){if(retry.dataset.retry==='posts')loadPosts();else handleHash();}});
 document.getElementById('archiveFilter').addEventListener('click',e=>{const button=e.target.closest('[data-filter]');if(!button)return;activeFilter=button.dataset.filter;document.querySelectorAll('.filter-btn').forEach(b=>{b.classList.toggle('active',b===button);b.setAttribute('aria-pressed',String(b===button));});transition(renderArchive);});
 pages.forEach(p=>p.querySelector('h1')?.setAttribute('tabindex','-1'));
 // Saat kembali ke daftar, pembaca mendarat di posisi yang tadi ditinggalkan.
