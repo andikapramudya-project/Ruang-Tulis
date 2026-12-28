@@ -27,7 +27,7 @@ konfigurasi belum lengkap.
 2. Buka Worker → Bindings → Add binding → KV namespace.
 3. Variable name: `SESSIONS`. Pilih namespace tadi, lalu simpan/deploy.
 
-Sesi disimpan terenkripsi dan kedaluwarsa maksimal delapan jam. Draft artikel
+Sesi disimpan terenkripsi dan kedaluwarsa maksimal tujuh hari. Draft artikel
 disimpan di IndexedDB browser perangkat Anda, bukan di namespace ini.
 
 ## 3. Daftarkan login GitHub
