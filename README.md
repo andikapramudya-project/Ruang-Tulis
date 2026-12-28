@@ -119,6 +119,15 @@ Kolom `cover` bersifat opsional; kategori yang dikenali adalah `Weekly Note`, `M
 
 Situs siap dipakai di GitHub Pages: pilih branch `main`, folder `/ (root)`. Sesuaikan `site.config.js` bila repositori atau alamat situs berubah.
 
+**Vercel.** Impor repositori ini di Vercel; `vercel.json` sudah mengatur agar isi repositori disajikan langsung tanpa build. Setiap tulisan yang terbit ke `main` otomatis memicu deploy baru.
+
+Editor hanya bisa login dari satu alamat situs. Bila pindah ke alamat Vercel, ubah keduanya ke alamat baru (dengan `/` di akhir):
+
+1. `siteUrl` di `site.config.js`.
+2. Variabel `SITE_URL` pada Worker di Cloudflare (Settings → Variables and Secrets).
+
+Callback GitHub OAuth tidak perlu diubah karena mengarah ke Worker. Perbarui juga `og:url` dan `og:image` di `index.html` agar pratinjau tautan memakai alamat baru.
+
 ## Lisensi
 
 Konten tulisan © Andika Pramudya. Lisensi dependensi pihak ketiga tersedia di [`assets/THIRD-PARTY.txt`](assets/THIRD-PARTY.txt).
